@@ -1,0 +1,148 @@
+3_Pseudocode_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithms in English Readable Code (ERC), a formal notation of structured English sentences.
+
+Each sentence is preceded by a comment line that states what it does and why.
+
+THE PLAN COMMAND
+
+// Define the plan builder - Purpose: Hold the whole plan calculation in one place
+
+Define a function called cost_plan_build with parameters prices, step_rows, job, policy, report_date and maximum_age that performs the following operations:
+
+// Start an empty list of options - Purpose: Collect one entry per priced choice
+
+Create a list variable called options with initial value empty list.
+
+// Visit each measured row - Purpose: Every measurement is a candidate choice
+
+For each row in step_rows, perform the following operations:
+
+// Compute the run length - Purpose: Turn steps and step time into hours
+
+Set run_hours equal to job steps multiplied by row step_seconds divided by 3600.
+
+// Compute the chip hours - Purpose: Prices are per chip per hour
+
+Set device_hours equal to run_hours multiplied by row device_count.
+
+// Demand the on-demand price - Purpose: It is the baseline of every comparison
+
+If prices has no on_demand row for row accelerator, then return a schema error that names the missing row to the calling function.
+
+// Add the on-demand option - Purpose: It is always available
+
+Add an option with cost equal to device_hours multiplied by the on-demand price to the end of options.
+
+// Visit each committed offer - Purpose: One option per commitment term
+
+For each offer in the committed rows of row accelerator, perform the following operations:
+
+// Demand the planned share of use - Purpose: A commitment has no job cost without it
+
+If job has no planned_utilization, then return a schema error to the calling function.
+
+// Add the committed option - Purpose: Unused commitment is still paid
+
+Add an option with cost equal to device_hours multiplied by the offer price divided by planned_utilization to the end of options.
+
+End the loop.
+
+End the loop.
+
+// Order the options - Purpose: The reader wants the best choice first
+
+Sort options by the ranking measure, then by time, then by accelerator, plan and term name.
+
+// Test the policy - Purpose: Fail a build that commits to hours it will not use
+
+If policy exists and the cheapest option by cost is committed and planned_utilization is less than policy minimum_utilization, then set violation to true.
+
+// Return the finished plan - Purpose: The report writer prints it
+
+Return the plan built from options, violation, price dates and measurement sources to the calling function.
+
+End the function definition.
+
+THE BREAK-EVEN COMMAND
+
+// Define the break-even builder - Purpose: Compare the two payment plans
+
+Define a function called break_even_build with parameters prices and usage_rows that performs the following operations:
+
+// Visit each committed offer - Purpose: Every commitment has its own break-even
+
+For each offer in the committed rows of prices, perform the following operations:
+
+// Demand the matching on-demand price - Purpose: The ratio needs both
+
+If prices has no on_demand row for offer accelerator, then return a schema error naming the missing row to the calling function.
+
+// Compute the ratio - Purpose: Below this share of use on-demand is cheaper
+
+Set ratio equal to offer price divided by the on-demand price.
+
+End the loop.
+
+// Visit each usage row - Purpose: Judge real usage
+
+For each row in usage_rows, perform the following operations:
+
+// Find the matching offer - Purpose: Usage must name an offer that exists
+
+If no offer matches row accelerator and term name, then return a schema error naming the missing row to the calling function.
+
+// Cost the pay-as-you-go choice - Purpose: Pay only for used hours
+
+Set on_demand_cost equal to used_hours multiplied by the on-demand price.
+
+// Cost the committed choice - Purpose: Pay for every committed hour and for any extra use
+
+Set committed_cost equal to committed_hours multiplied by the offer price plus the larger of zero and used_hours minus committed_hours multiplied by the on-demand price.
+
+// Name the cheaper plan - Purpose: Answer the budget owner's question
+
+If committed_cost is less than on_demand_cost, then set cheaper to committed, and otherwise set cheaper to on_demand.
+
+End the loop.
+
+// Return the comparison - Purpose: The report writer prints it
+
+Return the ratios and the usage results to the calling function.
+
+End the function definition.
+
+INPUT READING
+
+// Define the table reader - Purpose: Refuse anything doubtful before any arithmetic
+
+Define a function called comma_separated_values_read with parameters bytes, required_columns and optional_columns that performs the following operations:
+
+// Refuse large input - Purpose: Protect the machine
+
+If the length of bytes is greater than the limit, then return a schema error to the calling function.
+
+// Check the header - Purpose: A misspelled column must not be ignored silently
+
+If a column is unknown, repeated or missing, then return a schema error to the calling function.
+
+// Check each row - Purpose: Catch short and long rows
+
+For each record, perform the following operations:
+
+If the record has a different number of fields than the header, then return a schema error to the calling function.
+
+End the loop.
+
+// Return the rows - Purpose: The table loaders check the values
+
+Return the rows to the calling function.
+
+End the function definition.
+
+TESTS PLANNED
+
+Chicago School tests check computed numbers with real parts; London School tests replace the clock and the storage with stand-ins and check the calls; property tests check that cost rises with steps and that committed cost equals on-demand cost at the break-even share; conformance cases replay recorded commands byte for byte.

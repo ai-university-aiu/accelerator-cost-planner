@@ -1,0 +1,120 @@
+2_Specification_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of accelerator_cost_planner.
+
+Priorities use the Must have, Should have, Could have, Won't have this time (MoSCoW) scale.
+
+COMMANDS
+
+• accelerator_cost_planner plan --price_table prices.csv --step_times steps.csv --job job.json [--policy floor.json] [--report_date YYYY-MM-DD] [--maximum_price_age_days 90] [--rank_by cost|time|idle] [--output_format json|text] [--out location]
+
+• accelerator_cost_planner break_even --price_table prices.csv --usage usage.csv [--report_date] [--maximum_price_age_days] [--output_format] [--out]
+
+• accelerator_cost_planner validate --price_table prices.csv [--output_format]
+
+FILE FORMATS
+
+Comma-separated values (CSV) files carry a header row, and unknown or repeated column names are refused.
+
+The price table has the columns accelerator, plan, price_per_hour, currency, price_date, and the optional column term_name.
+
+The plan is on_demand or committed, the price is for one chip for one hour, and term_name tells two committed offers apart.
+
+The step time table has the columns accelerator, device_count, step_seconds, measurement_source, and the optional column idle_seconds_per_step.
+
+The usage table has the columns accelerator, used_hours, committed_hours, and the optional column term_name; hours are chip hours.
+
+The job file is JavaScript Object Notation (JSON) with steps, the optional currency, planned_utilization, fixed_path_cost, and path_stages, where each stage has stage_name, quantity, and unit_price.
+
+The policy file is JSON with minimum_utilization.
+
+FORMULAS
+
+• run_hours = steps x step_seconds / 3600
+
+• device_hours = run_hours x device_count
+
+• on-demand cost = device_hours x on_demand_price
+
+• committed cost = device_hours x committed_price / planned_utilization
+
+• break_even_utilization = committed_price / on_demand_price
+
+• idle_fraction = idle_seconds_per_step / step_seconds
+
+• idle_cost = training cost x idle_fraction
+
+• whole_path_cost = fixed_path_cost + sum over stages (quantity x unit_price) + training cost
+
+• in break_even: on-demand cost = used_hours x on_demand_price, and committed cost = committed_hours x committed_price + max(0, used_hours - committed_hours) x on_demand_price
+
+• utilization = used_hours / committed_hours
+
+REQUIREMENTS
+
+• requirement_plan (Must): produce one option per step time row and price row of the same accelerator, ranked by cost, then time, then name; test: a hand-computed example.
+
+• requirement_break_even (Must): report the break-even utilization for every accelerator and committed term, and, with usage, which plan is cheaper; test: hand-computed example.
+
+• requirement_formulas (Must): every computed number is accompanied by its formula with the numbers filled in; test: text and JSON contain the formulas.
+
+• requirement_missing_data (Must): a step row without an on-demand price, or a usage row without both prices, ends with exit code 2 and names the missing row.
+
+• requirement_one_currency (Must): all price rows carry one currency, and a job currency must match it; otherwise exit code 2.
+
+• requirement_utilization_needed (Must): when committed rows apply, the job must declare planned_utilization above 0 and at most 1.
+
+• requirement_policy (Must): with a policy, exit code 1 when the cheapest option is a committed one and planned_utilization is below minimum_utilization.
+
+• requirement_stale_prices (Must): print the oldest and newest price date and flag the table when the oldest is older than the maximum age in days; a flag does not change the exit code.
+
+• requirement_measurement_source (Must): restate each measurement source.
+
+• requirement_strict_input (Must): refuse repeated JSON keys, unknown fields, repeated rows, numbers that are not finite and positive, and files larger than 5 mebibytes or 10000 rows.
+
+• requirement_determinism (Must): identical inputs and report date give identical bytes.
+
+• requirement_path_model (Should, AWAITING THE OWNER'S CONFIRMATION): print the linear whole-path cost formula.
+
+• requirement_cloud_locations (Should): accept gs://, s3://, and abfss:// locations when built with the feature cloud_storage.
+
+• requirement_schemas (Should): publish a JSON schema for every JSON file and report.
+
+• Price fetching, usage forecasting, provisioning, and speed estimation: Won't have.
+
+EXIT CODES
+
+• 0 success.
+
+• 1 the plan violates the declared utilization floor.
+
+• 2 configuration or schema error.
+
+• 3 unreadable input or location.
+
+• 4 internal error.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+The default build uses no network.
+
+No platform is claimed as supported before its tests pass there.
+
+SUCCESS METRICS
+
+A conformance suite of recorded cases reproduces byte for byte.
+
+ASSUMPTIONS AND OPEN QUESTIONS
+
+Each question below carries the default that version 0.1.0 takes; the owner of each is D. R. Dison, and an answer is wanted by 2027-01-31.
+
+• Should the folded-in path model stay? Default: yes.
+
+• Is idle fraction the measured waiting share of a step? Default: yes, from the optional column idle_seconds_per_step, and it is reported as not measured when absent.
+
+• Should the policy fail whenever any committed offer exists below the floor, or only when the cheapest option is committed? Default: only when the cheapest option is committed.
+
+• Should stale prices fail the run? Default: no, they are flagged.

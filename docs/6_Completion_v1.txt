@@ -1,0 +1,12 @@
+6_Completion_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code, no tests, and no schemas exist.
+
+No platform has been tested.
+
+This document will be replaced by a new version with measured results after the build.

@@ -1,0 +1,48 @@
+4_Architecture_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+One Rust crate holds a library and a program named accelerator_cost_planner.
+
+MODULES
+
+• command_line parses arguments and maps every outcome to an exit code.
+
+• price_table, step_times, usage_table, and job_description load and check one input each.
+
+• comma_separated_values and strict_json read the two open formats and hide the parsing choice.
+
+• cost_plan and break_even hold the arithmetic and touch no files.
+
+• report_writer turns results into JSON or plain text.
+
+• clock hides the source of today's date, so tests can fix it.
+
+• location splits an address into local, gs, s3, or abfss.
+
+• storage_adapter is the trait that reads and writes bytes; cloud_storage, behind the feature cloud_storage, serves the three clouds through the open source object_store crate.
+
+• error_model holds the error kinds and exit codes.
+
+DATA FLOW
+
+Files are read through the storage adapter, checked by the loaders, computed by cost_plan or break_even, and written by report_writer.
+
+TECHNOLOGY CHOICES
+
+Rust, with clap for arguments, serde and serde_json for JSON, csv for CSV, and object_store only in the cloud build.
+
+Numbers are 64-bit floating point, whose basic operations give identical results on the supported processors; reported values are rounded to six decimal places.
+
+Money is therefore not exact to the last fraction of a cent, which is acceptable for planning and is stated in the documentation.
+
+PORTABILITY
+
+The core holds no vendor code.
+
+The default build reads and writes local files only.
+
+DEPLOYMENT
+
+A single program file; no service is run.

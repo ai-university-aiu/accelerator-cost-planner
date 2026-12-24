@@ -1,0 +1,16 @@
+7_Demonstration_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+Nothing is built yet, so this is a plan.
+
+The demonstration uses invented prices, labelled as invented, for two invented chips named example_small and example_large.
+
+The viewer runs plan and sees that the chip with the lower hourly price can finish the job for less money even though it is slower.
+
+The viewer runs plan with a utilization floor and sees exit code 1 when the commitment would be used too little.
+
+The viewer runs break_even with a usage table and reads which payment plan is cheaper and why.
+
+The demonstration proves the arithmetic and the refusal of bad input; it does not prove anything about any real provider's prices.

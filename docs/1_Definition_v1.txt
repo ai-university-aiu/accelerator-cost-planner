@@ -1,0 +1,130 @@
+1_Definition_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of accelerator_cost_planner, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+accelerator_cost_planner reads a price table that the user owns and step times that the user measured, and prints, offline and with every formula shown, the time, the money, the idle fraction, and the committed-versus-on-demand break-even of each choice of chip.
+
+An accelerator is a special chip that speeds up machine learning, such as a graphics processing unit (GPU) or a tensor processing unit (TPU).
+
+A step is one round of training on one batch of data, and the step time is how long one round takes.
+
+On-demand means paying as you go, and committed means receiving a lower price for promising to pay for a period.
+
+Break-even utilization is the share of the committed hours that must really be used before the commitment costs less than paying as you go.
+
+THE PROBLEM AND WHO HAS IT
+
+A machine learning engineer often picks the largest machine out of habit.
+
+A budget owner often signs a commitment without knowing how much use it needs in order to pay off.
+
+Example: if a step takes 0.5 seconds on one chip and 0.3 seconds on a chip that costs three times as much per hour, the slower chip finishes the job for less money.
+
+WHAT IT IS
+
+• A small deterministic command-line program and library written in Rust.
+
+• A calculator that shows its working: every number is printed beside the formula that produced it.
+
+• A gate that can fail a build when a committed plan would be used less than a declared share of the time.
+
+WHAT IT IS NOT
+
+• It never fetches, guesses, or ships real prices.
+
+• It does not forecast usage.
+
+• It does not provision machines.
+
+• It does not estimate speed from chip specifications.
+
+• It is not a cloud billing reader.
+
+GUIDING PRINCIPLES
+
+• principle_user_owned_prices - every price comes from a file that the user supplied.
+
+• principle_show_every_formula - no number appears without the formula behind it.
+
+• principle_same_input_same_answer - the same input and the same report date give byte-for-byte the same output.
+
+• principle_measured_not_guessed - step times are measurements, and their source is restated.
+
+• principle_plain_files - only files are read, so every platform works alike.
+
+SUCCESS MEASURES
+
+• A user with a price table and two measured step times receives a ranked plan from one command.
+
+• Every number in the report can be recomputed by hand from the printed formula.
+
+• The same inputs and report date give identical bytes on repeated runs.
+
+PRIOR-ART RECORD
+
+The recheck demanded by The No-Reinvention Commandment was run on 2026-12-24.
+
+Searches run:
+
+• open source CLI compare cloud GPU training cost from measured step time and user price table
+
+• committed use discount vs on-demand break-even utilization calculator open source command line GPU TPU
+
+• github accelerator selection planner deep learning training time and dollar cost per instance type offline tool 2026
+
+• SkyPilot sky bench benchmark cost per step compare GPUs estimate total training cost
+
+• pypi training cost estimator steps seconds per step price per hour GPU python package committed break-even
+
+• github break-even reserved vs on-demand GPU CLI open source measured throughput price file Apache MIT
+
+Pages opened and read:
+
+• github.com/Pig30nidaE/TrainCost: licence MIT, created 2026-07-20, last pushed 2026-11-07, no stars; a command line and build check that multiplies user-supplied hourly rates by estimated minutes per epoch; the page shows no measured step times and no commitment break-even.
+
+• github.com/rkavasseri/hpc-cost-estimator: licence MIT, last pushed 2026-07-15, no stars; estimates GPU hours from arithmetic operation counts; the page shows no measured step times and no commitment break-even.
+
+• github.com/DebarghaG/estimate-train-time: licence MIT; estimates wall-clock time of distributed training; the page shows no money and no break-even.
+
+• The Python Package Index records of swm-gpu (Apache-2.0, version 0.3.29, uploaded 2026-12-23, provisions and manages cloud GPUs) and crusoe-estimator (MIT, version 0.1.2, uploaded 2026-02-22, prices one vendor's cloud only).
+
+Not verified:
+
+• SkyPilot (Apache-2.0, actively changed) once offered a benchmark command that ran a job on real clouds and compared cost per step; its documentation pages did not load (not found or a sign-in page), and a listing of the current source showed no benchmark folder, so its present state is UNVERIFIED; as described in search results it provisions cloud machines and therefore needs vendor accounts.
+
+• The Python Package Index web pages did not load, so their machine-readable records were read instead.
+
+• Several web calculators were seen in search results only.
+
+• The Hugging Face script named in the proposal answered not found at the address tried.
+
+Verdict: PARTIAL.
+
+The gap in one exact sentence: no existing free tool found reads a user-owned price table and user-measured step times and, offline and without a vendor account, reports time, money, idle fraction, and committed-versus-on-demand break-even with every formula shown.
+
+The closest project is TrainCost, which is very young and has a single maintainer.
+
+This tool is limited to that gap.
+
+BOLD DECISIONS
+
+• Step times are never scaled to a different number of chips, because scaling is a guess; each row states the chip count it was measured with. The rejected alternative was a scaling estimate.
+
+• The break-even is stated as a share of committed hours. The rejected alternative was a number of months, which depends on a usage forecast.
+
+• A simple linear cost model for the whole machine learning path is printed beside the comparison. It was folded in from the thin gap ml_path_cost_model and is AWAITING THE OWNER'S CONFIRMATION.
+
+CONCEPTUAL OWNER
+
+D. R. Dison.
+
+REFLECTION
+
+The arithmetic is simple enough for a spreadsheet, and the value of the tool is therefore small and honest: refusal of bad input, formulas shown, and a gate that a build can run.
+
+The concept would be proved wrong if an established free tool added the same report.

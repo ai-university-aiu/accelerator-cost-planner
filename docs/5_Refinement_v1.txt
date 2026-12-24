@@ -1,0 +1,34 @@
+5_Refinement_v1.txt
+Repository: accelerator-cost-planner - Version 1 - 2026-12-24
+
+REFINEMENT
+
+No code exists yet, so this document is the plan for building and testing.
+
+TEST PLAN
+
+• Chicago School tests: arithmetic, ranking, break-even, loaders, with real parts.
+
+• London School tests: the clock, the storage adapter, and the cloud store factory replaced by stand-ins.
+
+• Property tests: cost grows with steps; at planned_utilization equal to the break-even share the two plans cost the same.
+
+• Conformance cases: recorded commands, outputs, and exit codes.
+
+• Emulator tests for the three clouds, run only when asked, against local look-alikes.
+
+Each test is run and seen to fail before the code that passes it is written.
+
+RISKS
+
+• The tool is small and close to a spreadsheet.
+
+• Stale prices mislead; they are flagged.
+
+• Step times from another workload mislead; the source is restated.
+
+• Floating point rounding; values are rounded to six decimals.
+
+GATE
+
+All tests pass, clippy reports no warnings, every line of code carries an English Readable Code comment, and duplicate keys and oversize inputs are refused.
