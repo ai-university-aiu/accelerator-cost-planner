@@ -1,0 +1,4 @@
+accelerator,plan,price_per_hour,currency,price_date,term_name
+example_small,on_demand,2,USD,2026-12-01,
+example_large,on_demand,6,USD,2026-12-01,
+example_large,committed,3,USD,2026-11-01,one_year

@@ -1,0 +1,34 @@
+7_Demonstration_v2.txt
+Repository: accelerator-cost-planner - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+All prices and step times below are invented.
+
+RUN THE PLAN
+
+Run this from the repository folder.
+
+target/release/accelerator_cost_planner plan --price_table conformance/inputs/prices.csv --step_times conformance/inputs/steps.csv --job conformance/inputs/job.json --report_date 2026-12-24 --output_format text
+
+The first rank is example_small on demand: 1 hour and a training cost of 2.
+
+The faster example_large costs 2.4 when committed at a planned use of 0.75, and 3.6 on demand.
+
+SEE THE GATE FAIL
+
+target/release/accelerator_cost_planner plan --price_table conformance/inputs/prices.csv --step_times conformance/inputs/steps.csv --job conformance/inputs/job_high_use.json --policy conformance/inputs/floor.json --report_date 2026-12-24 --output_format text
+
+The committed option is the cheapest, the planned use of 0.95 is below the floor of 0.99, and the exit code is 1.
+
+SEE THE BREAK-EVEN
+
+target/release/accelerator_cost_planner break_even --price_table conformance/inputs/prices.csv --usage conformance/inputs/usage.csv --report_date 2026-12-24 --output_format text
+
+The break-even share is 0.5, the measured use is 0.25, and paying on demand costs 150 against 300 committed.
+
+WHAT THIS PROVES
+
+It proves the arithmetic and the refusal of bad input.
+
+It proves nothing about any real provider's prices or any real chip.

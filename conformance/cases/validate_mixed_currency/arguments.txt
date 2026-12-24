@@ -1,0 +1,5 @@
+validate
+--price_table
+conformance/inputs/mixed_currency.csv
+--report_date
+2026-12-24

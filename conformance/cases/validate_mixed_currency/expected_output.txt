@@ -1,0 +1,1 @@
+{"error_kind":"schema_error","message":"the price table mixes currencies: EUR, USD"}

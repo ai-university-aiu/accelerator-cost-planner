@@ -1,0 +1,9 @@
+plan
+--price_table
+conformance/inputs/prices.csv
+--step_times
+conformance/inputs/steps.csv
+--job
+conformance/inputs/job_repeated_key.json
+--report_date
+2026-12-24

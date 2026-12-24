@@ -1,0 +1,34 @@
+5_Refinement_v2.txt
+Repository: accelerator-cost-planner - Version 2 - 2026-12-24
+
+REFINEMENT
+
+This document records how version 0.1.0 was tested and what changed.
+
+ORDER OF WORK
+
+The first tests were written before the code and were run against an empty library, where they failed to compile; they were not watched failing one at a time.
+
+The two tests added for defects found later, test_control_characters_are_refused and test_number_printing, were each run and seen to fail before the repair.
+
+The expected outputs of the conformance cases were recorded from the program and then read by hand, so they guard against change and are not an independent check of the arithmetic; the Chicago School tests carry the hand-computed values.
+
+TESTS
+
+• Chicago School: arithmetic, ranking, policy, path model, break-even, freshness.
+
+• London School: stand-in clock and storage for the command line, and a stand-in store factory for the cloud adapter.
+
+• Property: cost grows with steps, the two plans cost the same at the break-even share, and no random bytes crash the loaders.
+
+• Inputs and schemas, conformance, and emulator tests.
+
+DEFECTS FOUND AND REPAIRED
+
+• A quoted line break in a text field could forge a line of the text report; such fields are now refused.
+
+• Six decimal places printed tiny values as zero; small values now keep six significant digits.
+
+• Negative zero printed with a minus sign; it now prints as zero.
+
+• The emulator tests first used a wrong public development key for the Azure emulator and unsigned requests that the Amazon emulator refused; both were faults of the tests, not of the adapter.

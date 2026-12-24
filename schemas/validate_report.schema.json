@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "validate_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "currency",
+    "prices",
+    "report",
+    "row_count",
+    "valid"
+  ],
+  "properties": {
+    "report": {
+      "const": "validate"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "row_count": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "prices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dated_after_report",
+        "maximum_price_age_days",
+        "newest_price_date",
+        "oldest_age_days",
+        "oldest_price_date",
+        "report_date",
+        "stale"
+      ],
+      "properties": {
+        "report_date": {
+          "type": "string"
+        },
+        "oldest_price_date": {
+          "type": "string"
+        },
+        "newest_price_date": {
+          "type": "string"
+        },
+        "oldest_age_days": {
+          "type": "integer"
+        },
+        "maximum_price_age_days": {
+          "type": "integer"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "dated_after_report": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

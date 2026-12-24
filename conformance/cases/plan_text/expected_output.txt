@@ -1,0 +1,31 @@
+PLAN
+Currency: USD
+Report date: 2026-12-24
+Price dates: 2026-11-01 to 2026-12-01, oldest is 53 days old
+Measured: 1 x example_large, 0.3 s per step, source: invented benchmark b
+Measured: 1 x example_small, 0.5 s per step, source: invented benchmark a
+path_cost_outside_training = fixed_path_cost + sum(quantity x unit_price) = 10 + 4 x 0.5 = 12
+
+Rank 1: 1 x example_small, on_demand
+1 h, training cost 2 USD, idle fraction 0.2, whole path cost 14
+  run_hours = 7200 steps x 0.5 s / 3600 = 1 h
+  device_hours = 1 h x 1 devices = 1
+  training_cost = 1 x 2 = 2
+  idle_fraction = 0.1 s / 0.5 s = 0.2
+  idle_cost = 2 x 0.2 = 0.4
+  whole_path_cost = 12 + 2 = 14
+
+Rank 2: 1 x example_large, committed (one_year)
+0.6 h, training cost 2.4 USD, idle fraction not measured, whole path cost 14.4
+  run_hours = 7200 steps x 0.3 s / 3600 = 0.6 h
+  device_hours = 0.6 h x 1 devices = 0.6
+  training_cost = 0.6 x 3 / planned_utilization 0.75 = 2.4
+  break_even_utilization = 3 / 6 = 0.5
+  whole_path_cost = 12 + 2.4 = 14.4
+
+Rank 3: 1 x example_large, on_demand
+0.6 h, training cost 3.6 USD, idle fraction not measured, whole path cost 15.6
+  run_hours = 7200 steps x 0.3 s / 3600 = 0.6 h
+  device_hours = 0.6 h x 1 devices = 0.6
+  training_cost = 0.6 x 6 = 3.6
+  whole_path_cost = 12 + 3.6 = 15.6

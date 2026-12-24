@@ -1,0 +1,12 @@
+BREAK EVEN
+Currency: USD
+Report date: 2026-12-24
+Price dates: 2026-11-01 to 2026-12-01, oldest is 53 days old
+
+example_large, committed (one_year)
+  break_even_utilization = 3 / 6 = 0.5
+
+Usage of example_large, committed (one_year): cheaper is on_demand
+  utilization = 25 / 100 = 0.25
+  on_demand_cost = 25 x 6 = 150
+  committed_cost = 100 x 3 + 0 x 6 = 300

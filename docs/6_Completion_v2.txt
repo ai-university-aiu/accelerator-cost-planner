@@ -1,0 +1,50 @@
+6_Completion_v2.txt
+Repository: accelerator-cost-planner - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+MEASURED RESULTS
+
+All results come from one Linux machine on 2026-12-24.
+
+• cargo test: 21 tests, all pass.
+
+• cargo test --all-features: 25 tests, all pass; 3 of them are emulator tests that only print a skip note unless EMULATOR_TESTS is set to 1.
+
+• EMULATOR_TESTS=1 cargo test --all-features: 25 tests, all pass.
+
+• cargo clippy --all-targets --all-features: no warnings.
+
+• A script found no line of Rust code in src and tests without a comment carrying a Purpose clause above it.
+
+• Conformance suite: 9 recorded cases.
+
+EMULATOR COVERAGE
+
+• Amazon address form, moto emulator: reading three inputs and writing one report.
+
+• Azure address form, Azurite emulator, blob endpoint: reading three inputs and writing one report.
+
+• Google address form, fake-gcs-server emulator: reading three inputs only; that emulator refuses the upload, so Google writing is UNTESTED, against an emulator and against real Google alike.
+
+NOT TESTED
+
+• No real cloud was contacted.
+
+• macOS and Windows are untested.
+
+NOT BUILT
+
+• Client libraries for other languages, a web service interface, and release files.
+
+• Schemas for the comma-separated values files; their columns are described in the Specification and the README.
+
+AWAITING THE OWNER
+
+The open questions in the Specification stand, each at its default.
+
+PRIOR ART
+
+The search recorded in the Definition was run on 2026-12-24, the day of this build, and was not repeated a second time before this first version.
