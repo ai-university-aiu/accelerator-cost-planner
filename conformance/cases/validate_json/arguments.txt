@@ -1,0 +1,5 @@
+validate
+--price_table
+conformance/inputs/prices.csv
+--report_date
+2026-12-24

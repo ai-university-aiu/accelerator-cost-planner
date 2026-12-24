@@ -1,0 +1,81 @@
+ACCELERATOR COST PLANNER: PLANNING TRAINING TIME AND MONEY FROM USER-OWNED PRICES AND MEASURED STEP TIMES
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+accelerator_cost_planner is a small open source command-line program, written in Rust, that turns a price table owned by the user and step times measured by the user into a ranked plan of time, money, and idle fraction, together with the break-even share between committed and on-demand payment.
+
+Every computed number is printed beside its formula.
+
+This first version was tested on one Linux machine, with invented prices and invented step times.
+
+THE PROBLEM
+
+Training a machine learning model needs a choice of accelerator, which is a special chip such as a graphics processing unit (GPU) or a tensor processing unit (TPU).
+
+It also needs a payment plan: on-demand, which means paying as you go, or committed, which means a lower price in return for a promise to pay for a period.
+
+The chip with the lowest price for one hour is not always the cheapest for a whole job, and a commitment that is barely used can cost more than paying as you go.
+
+PRIOR WORK
+
+A search on 2026-12-24 found related free projects, among them TrainCost, hpc-cost-estimator, estimate-train-time, swm-gpu, and crusoe-estimator.
+
+None of the pages read showed a tool that combines a user-owned price table, user-measured step times, offline use, and a committed-versus-on-demand break-even.
+
+This is a statement about the pages that were read, not a proof that no such tool exists.
+
+HOW IT WORKS
+
+The run length in hours is the number of steps times the step time in seconds, divided by 3600.
+
+The chip hours are the run length times the number of chips used in the measurement; the program never scales a step time to another number of chips.
+
+The on-demand cost is the chip hours times the on-demand price.
+
+The committed cost of a job is the chip hours times the committed price, divided by the planned share of committed hours that will be used.
+
+The break-even share is the committed price divided by the on-demand price.
+
+The idle fraction is the measured waiting time in a step divided by the step time, and it is reported as not measured when no waiting time was supplied.
+
+A linear cost for the rest of the machine learning path, a fixed cost plus quantity times unit price for each stage, can be added beside each option.
+
+A policy can declare a smallest acceptable share of use; the program ends with exit code 1 when the cheapest option is a committed one and the planned share is below it.
+
+AN EXAMPLE WITH INVENTED NUMBERS
+
+A job of 7200 steps runs on an invented small chip at 0.5 seconds per step and 2 money units per hour, so it takes 1 hour and costs 2.
+
+An invented large chip takes 0.3 seconds per step and costs 6 per hour on demand, so it takes 0.6 hours and costs 3.6.
+
+With a committed price of 3 and a planned share of use of 0.75, the large chip costs 2.4.
+
+The slower chip is the cheapest of the three.
+
+WHAT WAS BUILT AND MEASURED
+
+The default build ran 21 tests and all passed.
+
+The build with all features ran 25 tests and all passed, including three tests against local storage emulators.
+
+The static checker clippy reported no warnings.
+
+The conformance suite holds 9 recorded cases.
+
+The Amazon and Azure address forms were read and written against emulators; the Google address form was only read; no real cloud was contacted.
+
+Building exposed two defects, a way to forge a line of the text report with a line break inside an input field, and tiny values printing as zero; both were repaired and are held by tests.
+
+WHAT IT DOES NOT DO
+
+It does not fetch or supply prices, forecast usage, provision machines, or estimate speed from chip specifications.
+
+It does not check that a measured step time belongs to the workload being planned; it only restates the source that the user wrote.
+
+Its arithmetic is simple enough to do in a spreadsheet; what it adds is strict input checking, shown formulas, identical output for identical input and date, and a gate that a build can run.
+
+It uses floating point numbers and is meant for planning, not for accounting.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "break_even_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "currency",
+    "offers",
+    "prices",
+    "report",
+    "usage"
+  ],
+  "properties": {
+    "report": {
+      "const": "break_even"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "prices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dated_after_report",
+        "maximum_price_age_days",
+        "newest_price_date",
+        "oldest_age_days",
+        "oldest_price_date",
+        "report_date",
+        "stale"
+      ],
+      "properties": {
+        "report_date": {
+          "type": "string"
+        },
+        "oldest_price_date": {
+          "type": "string"
+        },
+        "newest_price_date": {
+          "type": "string"
+        },
+        "oldest_age_days": {
+          "type": "integer"
+        },
+        "maximum_price_age_days": {
+          "type": "integer"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "dated_after_report": {
+          "type": "boolean"
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accelerator",
+          "break_even_utilization",
+          "committed_price",
+          "formulas",
+          "on_demand_price",
+          "term_name"
+        ],
+        "properties": {
+          "accelerator": {
+            "type": "string"
+          },
+          "term_name": {
+            "type": "string"
+          },
+          "on_demand_price": {
+            "type": "number"
+          },
+          "committed_price": {
+            "type": "number"
+          },
+          "break_even_utilization": {
+            "type": "number"
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "usage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accelerator",
+          "cheaper",
+          "committed_cost",
+          "formulas",
+          "on_demand_cost",
+          "term_name",
+          "utilization"
+        ],
+        "properties": {
+          "accelerator": {
+            "type": "string"
+          },
+          "term_name": {
+            "type": "string"
+          },
+          "utilization": {
+            "type": "number"
+          },
+          "on_demand_cost": {
+            "type": "number"
+          },
+          "committed_cost": {
+            "type": "number"
+          },
+          "cheaper": {
+            "enum": [
+              "on_demand",
+              "committed"
+            ]
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

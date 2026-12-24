@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "minimum_utilization"
+  ],
+  "properties": {
+    "minimum_utilization": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "currency",
+    "measurements",
+    "minimum_utilization",
+    "options",
+    "path_formula",
+    "priced_but_not_measured",
+    "prices",
+    "report",
+    "violation"
+  ],
+  "properties": {
+    "report": {
+      "const": "plan"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "prices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dated_after_report",
+        "maximum_price_age_days",
+        "newest_price_date",
+        "oldest_age_days",
+        "oldest_price_date",
+        "report_date",
+        "stale"
+      ],
+      "properties": {
+        "report_date": {
+          "type": "string"
+        },
+        "oldest_price_date": {
+          "type": "string"
+        },
+        "newest_price_date": {
+          "type": "string"
+        },
+        "oldest_age_days": {
+          "type": "integer"
+        },
+        "maximum_price_age_days": {
+          "type": "integer"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "dated_after_report": {
+          "type": "boolean"
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accelerator",
+          "device_count",
+          "measurement_source",
+          "step_seconds"
+        ],
+        "properties": {
+          "accelerator": {
+            "type": "string"
+          },
+          "device_count": {
+            "type": "integer"
+          },
+          "step_seconds": {
+            "type": "number"
+          },
+          "measurement_source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accelerator",
+          "device_count",
+          "device_hours",
+          "formulas",
+          "idle_cost",
+          "idle_fraction",
+          "plan",
+          "price_per_hour",
+          "run_hours",
+          "term_name",
+          "training_cost",
+          "unused_committed_share",
+          "whole_path_cost"
+        ],
+        "properties": {
+          "accelerator": {
+            "type": "string"
+          },
+          "device_count": {
+            "type": "integer"
+          },
+          "plan": {
+            "enum": [
+              "on_demand",
+              "committed"
+            ]
+          },
+          "term_name": {
+            "type": "string"
+          },
+          "run_hours": {
+            "type": "number"
+          },
+          "device_hours": {
+            "type": "number"
+          },
+          "price_per_hour": {
+            "type": "number"
+          },
+          "training_cost": {
+            "type": "number"
+          },
+          "idle_fraction": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "idle_cost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unused_committed_share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "whole_path_cost": {
+            "type": "number"
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "priced_but_not_measured": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "path_formula": {
+      "type": "string"
+    },
+    "minimum_utilization": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "violation": {
+      "type": "boolean"
+    }
+  }
+}

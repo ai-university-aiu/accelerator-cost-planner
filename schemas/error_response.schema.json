@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "error_response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "error_kind",
+    "message"
+  ],
+  "properties": {
+    "error_kind": {
+      "enum": [
+        "configuration_error",
+        "schema_error",
+        "location_error",
+        "internal_error"
+      ]
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

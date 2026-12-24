@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "prices": {
+    "dated_after_report": false,
+    "maximum_price_age_days": 90,
+    "newest_price_date": "2026-12-01",
+    "oldest_age_days": 53,
+    "oldest_price_date": "2026-11-01",
+    "report_date": "2026-12-24",
+    "stale": false
+  },
+  "report": "validate",
+  "row_count": 3,
+  "valid": true
+}

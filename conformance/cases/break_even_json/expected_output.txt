@@ -1,0 +1,40 @@
+{
+  "currency": "USD",
+  "offers": [
+    {
+      "accelerator": "example_large",
+      "break_even_utilization": 0.5,
+      "committed_price": 3.0,
+      "formulas": [
+        "break_even_utilization = 3 / 6 = 0.5"
+      ],
+      "on_demand_price": 6.0,
+      "term_name": "one_year"
+    }
+  ],
+  "prices": {
+    "dated_after_report": false,
+    "maximum_price_age_days": 90,
+    "newest_price_date": "2026-12-01",
+    "oldest_age_days": 53,
+    "oldest_price_date": "2026-11-01",
+    "report_date": "2026-12-24",
+    "stale": false
+  },
+  "report": "break_even",
+  "usage": [
+    {
+      "accelerator": "example_large",
+      "cheaper": "on_demand",
+      "committed_cost": 300.0,
+      "formulas": [
+        "utilization = 25 / 100 = 0.25",
+        "on_demand_cost = 25 x 6 = 150",
+        "committed_cost = 100 x 3 + 0 x 6 = 300"
+      ],
+      "on_demand_cost": 150.0,
+      "term_name": "one_year",
+      "utilization": 0.25
+    }
+  ]
+}

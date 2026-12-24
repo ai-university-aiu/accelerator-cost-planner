@@ -1,0 +1,13 @@
+plan
+--price_table
+conformance/inputs/prices.csv
+--step_times
+conformance/inputs/steps.csv
+--job
+conformance/inputs/job_high_use.json
+--policy
+conformance/inputs/floor.json
+--report_date
+2026-12-24
+--output_format
+text
